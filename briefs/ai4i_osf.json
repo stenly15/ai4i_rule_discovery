@@ -1,0 +1,22 @@
+{
+  "name": "ai4i_osf",
+  "task": "Records of a milling machine (10,000 production cycles). Predict whether the machine had an overstrain failure in this cycle.",
+  "features": {
+    "Type": "product quality variant: 0 = low (L), 1 = medium (M), 2 = high (H)",
+    "AirTemp": "air temperature (K)",
+    "ProcessTemp": "process temperature (K)",
+    "RotSpeed": "rotational speed of the tool (rpm)",
+    "Torque": "torque on the tool (Nm)",
+    "ToolWear": "tool wear: minutes the current tool has been used"
+  },
+  "classes": {
+    "fail": "an overstrain failure occurred",
+    "ok": "no overstrain failure"
+  },
+  "true_rules": [
+    "IF ToolWear * Torque > 11,000 minNm AND Type is L THEN fail",
+    "IF ToolWear * Torque > 12,000 minNm AND Type is M THEN fail",
+    "IF ToolWear * Torque > 13,000 minNm AND Type is H THEN fail"
+  ],
+  "note": "true_rules are used only by analyze.py and score_ai4i.py; they are never shown to the LLM."
+}
