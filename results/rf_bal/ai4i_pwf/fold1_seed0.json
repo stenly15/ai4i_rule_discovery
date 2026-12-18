@@ -1,0 +1,14 @@
+{
+ "dataset": "ai4i_pwf",
+ "fold": 1,
+ "seed": 0,
+ "method": "rf_bal",
+ "test": {
+  "accuracy": 0.9935,
+  "balanced_accuracy": 0.8142750870108133,
+  "macro_f1": 0.8226841527371429
+ },
+ "n_rules": null,
+ "n_conditions": null,
+ "avg_conditions": null
+}

@@ -1,0 +1,366 @@
+{
+ "dataset": "ai4i_hdf",
+ "fold": 5,
+ "seed": 0,
+ "config": {
+  "mode": "crisp",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "cf_rest": "mean",
+  "products": true,
+  "max_evals": 1500,
+  "anonymize": true,
+  "final_refit": true,
+  "history_len": 10,
+  "fit_else": false
+ },
+ "proposer": "llm",
+ "classes": [
+  "fail",
+  "ok"
+ ],
+ "default_class": "ok",
+ "n_train": 8000,
+ "n_test": 2000,
+ "test": {
+  "accuracy": 0.9805,
+  "balanced_accuracy": 0.9901365705614568,
+  "macro_f1": 0.7656073923822402
+ },
+ "train": {
+  "accuracy": 0.98025,
+  "balanced_accuracy": 0.9900101163378856,
+  "macro_f1": 0.7639605037202364
+ },
+ "val_ba_final_loop": 0.9906423874557411,
+ "else_rate_test": 0.0635,
+ "n_rules": 2,
+ "n_conditions": 3,
+ "avg_conditions": 1.5,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 3,
+  "conditions": [
+   {
+    "feature": "RotSpeed",
+    "word": "LOW",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.804,
+    "membership_others": 0.563
+   },
+   {
+    "feature": "AirTemp",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.583,
+    "membership_others": 0.178
+   },
+   {
+    "feature": "ProcessTemp-AirTemp",
+    "word": "HIGH",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.267,
+    "membership_others": 0.0
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "RotSpeed",
+     "op": "<",
+     "thr_scaled": 0.16208749946589895,
+     "thr_original": 1446.4663240824143
+    },
+    {
+     "feature": "AirTemp",
+     "op": ">",
+     "thr_scaled": 0.5516155585274432,
+     "thr_original": 300.3748631384525
+    }
+   ],
+   "class": "fail",
+   "cf": 0.7602671118530885,
+   "meta": {
+    "why": "Missed class_1 points have low x4 and high x2, which together separate them from typical class_2 records.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "ProcessTemp-AirTemp",
+     "op": ">",
+     "thr_scaled": 0.23884732471192485,
+     "thr_original": 8.75538929884771
+    }
+   ],
+   "class": "ok",
+   "cf": 1.0,
+   "meta": {
+    "why": "Wrongly predicted class_2 points have a higher x3-x2 composite (median 9.1 vs 8.3), so a high value should flag class_2 and block R1 false alarms.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF RotSpeed < 1446 AND AirTemp > 300.4 THEN fail (CF 0.76)",
+  "IF ProcessTemp-AirTemp > 8.76 THEN ok (CF 1.00)",
+  "ELSE ok"
+ ],
+ "partitions": {},
+ "else_weight": 1.0,
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.5,
+   "fit_ba": 0.5,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.9656044511886697,
+   "fit_ba": 0.9578522574827912,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.9906423874557411,
+   "fit_ba": 0.9897993592986005,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "val_ba": 0.9906423874557411,
+   "fit_ba": 0.9897993592986005,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9906423874557411,
+   "fit_ba": 0.9897993592986005,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.9906423874557411,
+   "fit_ba": 0.9897993592986005,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "val_ba": 0.9906423874557411,
+   "fit_ba": 0.9897993592986005,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed < 1400 AND AirTemp > 301.5 THEN fail",
+     "why": "Missed class_1 points have low x4 and high x2, which together separate them from typical class_2 records.",
+     "outcome": "accepted (+0.466 val BA)",
+     "accepted_rule": "IF RotSpeed < 1400 AND AirTemp > 301.5 THEN fail"
+    },
+    {
+     "rule": "IF AirTemp-ProcessTemp > -8.5 THEN fail",
+     "why": "The composite x2-x3 separates class_1 better than either part, with higher values in the missed points.",
+     "outcome": "rejected: no validation gain (-0.007)"
+    },
+    {
+     "rule": "IF Torque > 50 AND RotSpeed < 1400 THEN fail",
+     "why": "High x5 combined with low x4 captures the missed class_1 records' elevated x5 and reduced x4 profile.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0) (once this round's accepted rule was added)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.9656044511886697,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed > 1380 THEN ok",
+     "why": "R1 false alarms have higher x4 than correct class_1 hits, so a high x4 should indicate class_2.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF ProcessTemp-AirTemp > 9 THEN ok",
+     "why": "Wrongly predicted class_2 points have a higher x3-x2 composite (median 9.1 vs 8.3), so a high value should flag class_2 and block R1 false alarms.",
+     "outcome": "accepted (+0.025 val BA)",
+     "accepted_rule": "IF ProcessTemp-AirTemp > 9 THEN ok"
+    },
+    {
+     "rule": "IF ToolWear > 150 THEN ok",
+     "why": "Several missed class_2 points have high x6 values (165, 205), so a high x6 may separate them from class_1.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.9906423874557411,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed < 1350 AND Torque > 50 THEN fail",
+     "why": "True class_1 points have x4 near 1346 and x5 above the missed-point median, a region where false alarms are rarer.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF RotSpeed > 1400 AND Torque < 45 THEN ok",
+     "why": "Missed class_2 points sit at higher x4 and lower x5 than true class_1 points, so this pair excludes them.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF RotSpeed > 1390 AND ToolWear > 120 THEN ok",
+     "why": "Missed class_2 points have higher x4 and higher x6 than correctly predicted class_1 points.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9906423874557411,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed > 1420 AND ToolWear > 90 THEN ok",
+     "why": "The false alarms cluster at higher x4 and higher x6 than the correct class_1 points, so both conditions together should exclude them.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF RotSpeed/Torque > 30 THEN ok",
+     "why": "Missed class_2 points have high x4 relative to x5 (about 35 vs 19 to 25 for correct class_1), so this ratio separates them from true class_1.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF ToolWear/Torque > 2 THEN ok",
+     "why": "Missed class_2 points have high x6 relative to x5 (around 1.6 to 2.4), while correct class_1 points are mostly lower.",
+     "outcome": "rejected: no validation gain (-0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9906423874557411,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed > 1460 THEN ok",
+     "why": "Missed class_2 points have higher x4 than correct class_1 points, and very high x4 is never class_1.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF RotSpeed > 1430 AND Torque < 50 THEN ok",
+     "why": "Class_2 false alarms cluster at higher x4 and lower x5 than true class_1 points.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF RotSpeed > 1440 AND ToolWear < 60 THEN ok",
+     "why": "High-x4 points with low x6 are among the missed class_2 errors.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9906423874557411,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed > 1440 THEN ok",
+     "why": "Points just above R1's x4 cutoff of 1447 are mostly class_2, so a rule at 1440 trims the borderline false alarms.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF RotSpeed > 1400 AND Type < 0.5 THEN ok",
+     "why": "The missed class_2 points have high x4 and x1 of 0, while correctly predicted class_1 points more often have x1 of 1.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF RotSpeed < 1300 THEN fail",
+     "why": "Lower x4 is concentrated in class_1, so a tighter x4 cutoff without the weak x2 condition should reduce the false alarms from R1.",
+     "outcome": "rejected: no validation gain (-0.006)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9906423874557411,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 29,
+ "runtime_s": 31.815481901168823,
+ "data_notes": [
+  "generated stratified 5-fold CV (seed 0)"
+ ],
+ "variant": "crisp_llm_anon",
+ "llm_usage": {
+  "calls": 6,
+  "cached": 0,
+  "prompt_tokens": 11694,
+  "completion_tokens": 5887,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

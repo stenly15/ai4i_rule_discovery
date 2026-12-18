@@ -1,0 +1,14 @@
+{
+ "dataset": "ai4i_pwf",
+ "fold": 3,
+ "seed": 0,
+ "method": "ripper",
+ "test": {
+  "accuracy": 0.9895,
+  "balanced_accuracy": 0.4994952044422009,
+  "macro_f1": 0.4973611460165871
+ },
+ "n_rules": 2,
+ "n_conditions": 7,
+ "avg_conditions": 3.5
+}

@@ -1,0 +1,362 @@
+{
+ "dataset": "ai4i_osf",
+ "fold": 3,
+ "seed": 0,
+ "config": {
+  "mode": "crisp",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "cf_rest": "mean",
+  "products": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10,
+  "fit_else": false
+ },
+ "proposer": "llm",
+ "classes": [
+  "fail",
+  "ok"
+ ],
+ "default_class": "ok",
+ "n_train": 8000,
+ "n_test": 2000,
+ "test": {
+  "accuracy": 0.993,
+  "balanced_accuracy": 0.9964646464646465,
+  "macro_f1": 0.8685964220682922
+ },
+ "train": {
+  "accuracy": 0.991125,
+  "balanced_accuracy": 0.9955188083817218,
+  "macro_f1": 0.8413616532573508
+ },
+ "val_ba_final_loop": 0.9987373737373737,
+ "else_rate_test": 0.983,
+ "n_rules": 1,
+ "n_conditions": 1,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 1,
+  "conditions": [
+   {
+    "feature": "Torque*ToolWear",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.997,
+    "membership_others": 0.11
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Torque*ToolWear",
+     "op": ">",
+     "thr_scaled": 0.9500000000000001,
+     "thr_original": 10623.434850000003
+    }
+   ],
+   "class": "fail",
+   "cf": 0.9822344551482547,
+   "meta": {
+    "why": "Overstrain occurs when high torque and long tool wear combine, and the product separates the failed cycles strongly.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Torque*ToolWear > 10623 THEN fail (CF 0.98)",
+  "ELSE ok"
+ ],
+ "partitions": {},
+ "else_weight": 1.0,
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.5,
+   "fit_ba": 0.5,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.9977272727272728,
+   "fit_ba": 0.9947829013800067,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.9977272727272728,
+   "fit_ba": 0.9947829013800067,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.9987373737373737,
+   "fit_ba": 0.9971390104341973,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9987373737373737,
+   "fit_ba": 0.9971390104341973,
+   "n_rules": 1
+  },
+  {
+   "round": 5,
+   "val_ba": 0.9987373737373737,
+   "fit_ba": 0.9971390104341973,
+   "n_rules": 1
+  },
+  {
+   "round": 6,
+   "val_ba": 0.9987373737373737,
+   "fit_ba": 0.9971390104341973,
+   "n_rules": 1
+  },
+  {
+   "round": 7,
+   "val_ba": 0.9987373737373737,
+   "fit_ba": 0.9971390104341973,
+   "n_rules": 1
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*ToolWear > 9000 THEN fail",
+     "why": "Overstrain occurs when high torque and long tool wear combine, and the product separates the failed cycles strongly.",
+     "outcome": "accepted (+0.498 val BA)",
+     "accepted_rule": "IF Torque*ToolWear > 9000 THEN fail"
+    },
+    {
+     "rule": "IF ToolWear/RotSpeed > 0.12 THEN fail",
+     "why": "Wear relative to rotational speed is elevated in failed cycles, reflecting the low-speed, high-wear overstrain pattern.",
+     "outcome": "rejected: no validation gain (-0.003)"
+    },
+    {
+     "rule": "IF Torque > 50 AND ToolWear > 180 THEN fail",
+     "why": "Failed cycles run at high torque together with heavily worn tools, which is the overstrain condition.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.9977272727272728,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*ToolWear > 11183 THEN fail",
+     "why": "A higher cutoff on the torque-wear product removes the borderline false alarms that sit just above the current threshold.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF ToolWear > 240 THEN fail",
+     "why": "Very high tool wear alone signals overstrain, and the missed false alarms are mostly high-wear medium/high-type cycles.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque/Type > 80 THEN fail",
+     "why": "Torque normalized by quality type separates failures from false alarms better than raw parts, since medium and high types trigger false fails at lower torque.",
+     "outcome": "rejected: no validation gain (-0.493)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9977272727272728,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*ToolWear > 11183 THEN fail",
+     "why": "A stricter product threshold keeps only the strongest overstrain cases and drops borderline false alarms with lower torque and wear.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Type < 0.5 AND Torque*ToolWear > 10623 THEN fail",
+     "why": "Correct fail points are mostly LOW-type, while false alarms are mostly MED or HIGH, so restricting R1 to LOW removes many errors.",
+     "outcome": "accepted (+0.000 val BA)",
+     "accepted_rule": "IF Type < 0.5 AND Torque*ToolWear > 10623 THEN fail"
+    },
+    {
+     "rule": "IF Type > 0.5 AND Torque*ToolWear > 10623 THEN ok",
+     "why": "Most points that R1 wrongly flags are MED or HIGH quality, where fail is rare, so these points should be assigned ok.",
+     "outcome": "rejected: no validation gain (-0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [
+    "IF Type < 0.632 AND Torque*ToolWear > 10596 THEN fail"
+   ],
+   "val_ba": 0.9987373737373737,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Type > 0.5 AND Torque > 62 THEN fail",
+     "why": "Among medium and high types, failures tend to occur at the highest torque values, which separates them from the false alarms.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Type > 0.5 AND ToolWear < 200 THEN ok",
+     "why": "Missed ok points of medium and high type cluster at tool wear of about 180 to 215 minutes, where fail cases are rare.",
+     "outcome": "rejected: no validation gain (-0.001)"
+    },
+    {
+     "rule": "IF Type > 0.5 AND Torque < 58 THEN ok",
+     "why": "Medium and high quality cycles with lower torque were the main false alarms from R1.",
+     "outcome": "rejected: no validation gain (-0.001)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9987373737373737,
+   "n_rules": 1
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Type > 0.5 AND Torque < 54 THEN ok",
+     "why": "Lower torque on medium and high variants is associated with the missed ok points rather than failures.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Torque*ToolWear > 11183 THEN fail",
+     "why": "A very large torque-wear product is a stronger failure signal than the current threshold and should be captured without the Type condition.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Type > 0.5 AND Torque*ToolWear < 11183 THEN ok",
+     "why": "Medium and high quality variants with a moderate torque-wear product are the main source of false alarms.",
+     "outcome": "rejected: no validation gain (-0.001)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9987373737373737,
+   "n_rules": 1
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque/Type > 20333333 THEN fail",
+     "why": "Torque divided by product type separates fail from false alarms better than either part alone.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Type > 0.5 AND ToolWear > 200 THEN fail",
+     "why": "Medium and high quality variants with long tool use show a wear-driven overstrain pattern.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque < 50 THEN ok",
+     "why": "Low torque cycles are almost never overstrain failures, so they can be cleared safely.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9987373737373737,
+   "n_rules": 1
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Type > 0.5 AND ProcessTemp < 309.5 THEN ok",
+     "why": "The false alarms skew toward medium/high types with lower process temperature, which this pairing targets.",
+     "outcome": "rejected: no validation gain (-0.001)"
+    },
+    {
+     "rule": "IF AirTemp < 299.5 AND Type > 0.5 THEN ok",
+     "why": "Medium and high quality variants with cooler air temperature were overrepresented among the false alarms.",
+     "outcome": "rejected: no validation gain (-0.001)"
+    },
+    {
+     "rule": "IF ProcessTemp < 309.2 THEN ok",
+     "why": "Missed ok points have a lower median process temperature than the correct fail points, so this low-temperature band should suppress false alarms.",
+     "outcome": "rejected: no validation gain (-0.026)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9987373737373737,
+   "n_rules": 1
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 39,
+ "runtime_s": 28.764071702957153,
+ "data_notes": [
+  "generated stratified 5-fold CV (seed 0)"
+ ],
+ "variant": "crisp_llm",
+ "llm_usage": {
+  "calls": 7,
+  "cached": 0,
+  "prompt_tokens": 14389,
+  "completion_tokens": 5436,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

@@ -1,0 +1,14 @@
+{
+ "dataset": "ai4i_hdf",
+ "fold": 3,
+ "seed": 0,
+ "method": "chi",
+ "test": {
+  "accuracy": 0.754,
+  "balanced_accuracy": 0.8540828220184293,
+  "macro_f1": 0.47002860983764777
+ },
+ "n_rules": 219,
+ "n_conditions": 1314,
+ "avg_conditions": 6.0
+}

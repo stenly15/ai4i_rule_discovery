@@ -1,0 +1,14 @@
+{
+ "dataset": "ai4i_hdf",
+ "fold": 1,
+ "seed": 0,
+ "method": "ripper",
+ "test": {
+  "accuracy": 0.994,
+  "balanced_accuracy": 0.7821028787578896,
+  "macro_f1": 0.8405908764844975
+ },
+ "n_rules": 13,
+ "n_conditions": 49,
+ "avg_conditions": 3.769230769230769
+}

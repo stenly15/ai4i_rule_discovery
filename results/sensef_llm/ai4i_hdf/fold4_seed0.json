@@ -1,0 +1,448 @@
+{
+ "dataset": "ai4i_hdf",
+ "fold": 4,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "cf_rest": "mean",
+  "products": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10,
+  "fit_else": false
+ },
+ "proposer": "llm",
+ "classes": [
+  "fail",
+  "ok"
+ ],
+ "default_class": "ok",
+ "n_train": 8000,
+ "n_test": 2000,
+ "test": {
+  "accuracy": 0.9935,
+  "balanced_accuracy": 0.9967121901871523,
+  "macro_f1": 0.8881811808927442
+ },
+ "train": {
+  "accuracy": 0.991875,
+  "balanced_accuracy": 0.9958902377339403,
+  "macro_f1": 0.8674145505901455
+ },
+ "val_ba_final_loop": 0.9967121901871523,
+ "else_rate_test": 0.982,
+ "n_rules": 1,
+ "n_conditions": 2,
+ "avg_conditions": 2.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 2,
+  "conditions": [
+   {
+    "feature": "RotSpeed",
+    "word": "LOW",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.804,
+    "membership_others": 0.54
+   },
+   {
+    "feature": "ProcessTemp-AirTemp",
+    "word": "LOW",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.779,
+    "membership_others": 0.135
+   }
+  ],
+  "partition_shift_mean": 0.14219306398384993,
+  "partition_shift_max": 0.15065347874052323,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "RotSpeed",
+     "term": "LOW"
+    },
+    {
+     "feature": "ProcessTemp-AirTemp",
+     "term": "LOW"
+    }
+   ],
+   "class": "fail",
+   "cf": 0.9749516861373047,
+   "meta": {
+    "why": "Fails tend to have a smaller process-minus-air temperature gap than the missed ok points, so a LOW gap with LOW rotation should favour fail.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF RotSpeed is LOW AND ProcessTemp-AirTemp is LOW THEN fail (CF 0.97)   [RotSpeed LOW = fully up to 1360, gone by 1446; ProcessTemp-AirTemp LOW = fully up to 8.5, gone by 9.05]",
+  "ELSE ok"
+ ],
+ "partitions": {
+  "RotSpeed": {
+   "scaled": [
+    0.1119,
+    0.1619,
+    0.998
+   ],
+   "original": [
+    1360.2617022612985,
+    1446.1617022612984,
+    2882.631970571343
+   ],
+   "terms": {
+    "LOW": "fully up to 1360, gone by 1446",
+    "MEDIUM": "from 1360 to 2883, peak at 1446",
+    "HIGH": "starts at 1446, fully from 2883"
+   }
+  },
+  "ProcessTemp-AirTemp": {
+   "scaled": [
+    0.1747,
+    0.3119,
+    0.9616
+   ],
+   "original": [
+    8.498726838710175,
+    9.04768129534322,
+    11.646253752640847
+   ],
+   "terms": {
+    "LOW": "fully up to 8.5, gone by 9.05",
+    "MEDIUM": "from 8.5 to 11.6, peak at 9.05",
+    "HIGH": "starts at 9.05, fully from 11.6"
+   }
+  }
+ },
+ "else_weight": 1.0,
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.5,
+   "fit_ba": 0.5,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.981284774911482,
+   "fit_ba": 0.9764831797555952,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.981284774911482,
+   "fit_ba": 0.9764831797555952,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.996206373292868,
+   "fit_ba": 0.996374978924296,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9967121901871523,
+   "fit_ba": 0.9972180070814365,
+   "n_rules": 1
+  },
+  {
+   "round": 5,
+   "val_ba": 0.9967121901871523,
+   "fit_ba": 0.9972180070814365,
+   "n_rules": 1
+  },
+  {
+   "round": 6,
+   "val_ba": 0.9967121901871523,
+   "fit_ba": 0.9972180070814365,
+   "n_rules": 1
+  },
+  {
+   "round": 7,
+   "val_ba": 0.9967121901871523,
+   "fit_ba": 0.9972180070814365,
+   "n_rules": 1
+  },
+  {
+   "round": 8,
+   "val_ba": 0.9967121901871523,
+   "fit_ba": 0.9972180070814365,
+   "n_rules": 1
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed is LOW AND AirTemp is HIGH THEN fail",
+     "why": "Low tool speed combined with high air temperature limits heat removal and matches the missed failure profile.",
+     "outcome": "accepted (+0.481 val BA)",
+     "accepted_rule": "IF RotSpeed is LOW AND AirTemp is HIGH THEN fail"
+    },
+    {
+     "rule": "IF AirTemp-ProcessTemp is HIGH THEN fail",
+     "why": "A small air-to-process temperature gap (composite upper range) reduces cooling and separates the failures better than either temperature alone.",
+     "outcome": "rejected: no validation gain (-0.017)"
+    },
+    {
+     "rule": "IF RotSpeed is LOW AND Torque is HIGH THEN fail",
+     "why": "Low rotational speed with high torque is the combination most associated with the missed heat dissipation failures.",
+     "outcome": "rejected: no validation gain (-0.055)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.981284774911482,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Type is MEDIUM AND Torque is HIGH THEN fail",
+     "why": "The one missed fail point had medium type and high torque, and this combination is rare in ok cycles.",
+     "outcome": "rejected: no validation gain (-0.001)"
+    },
+    {
+     "rule": "IF RotSpeed is LOW AND ProcessTemp is MEDIUM THEN fail",
+     "why": "Among low-speed points, fail cases cluster at medium process temperature more than the false alarms do.",
+     "outcome": "rejected: no validation gain (-0.009)"
+    },
+    {
+     "rule": "IF RotSpeed is LOW AND ProcessTemp-AirTemp is MEDIUM THEN fail",
+     "why": "The ProcessTemp-AirTemp gap separates fail from the false alarms better than either temperature alone, so a medium gap with low speed should flag fails more precisely.",
+     "outcome": "rejected: no validation gain (-0.051)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.981284774911482,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed is LOW AND ProcessTemp is HIGH THEN ok",
+     "why": "Most false alarms of R1 have high process temperature, while correctly predicted fails are rarely HIGH there, so this carves those false alarms back out to ok.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF RotSpeed is LOW AND ProcessTemp-AirTemp is LOW THEN fail",
+     "why": "Fails tend to have a smaller process-minus-air temperature gap than the missed ok points, so a LOW gap with LOW rotation should favour fail.",
+     "outcome": "accepted (+0.010 val BA)",
+     "accepted_rule": "IF RotSpeed is LOW AND ProcessTemp-AirTemp is LOW THEN fail"
+    },
+    {
+     "rule": "IF Torque is HIGH AND AirTemp is MEDIUM THEN fail",
+     "why": "The missed fail point had HIGH torque and MEDIUM air temperature, and this pairing is untested in the rule base.",
+     "outcome": "accepted (+0.001 val BA) [pruned]",
+     "accepted_rule": "IF Torque is HIGH THEN fail"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [
+    "IF Torque is HIGH THEN fail",
+    "IF RotSpeed is LOW AND AirTemp is HIGH THEN fail"
+   ],
+   "val_ba": 0.996206373292868,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed is LOW AND ToolWear is HIGH THEN fail",
+     "why": "Low rotational speed combined with heavily worn tools is a plausible heat-buildup condition that may separate the true failures from the high-speed false alarms.",
+     "outcome": "accepted (+0.000 val BA)",
+     "accepted_rule": "IF RotSpeed is LOW AND ToolWear is HIGH THEN fail"
+    },
+    {
+     "rule": "IF RotSpeed is MEDIUM AND ProcessTemp-AirTemp is LOW THEN ok",
+     "why": "Medium rotational speed with a small temperature gap is where most false alarms sit, while fails rarely occur at medium speed.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF Type is LOW AND ProcessTemp-AirTemp is LOW THEN fail",
+     "why": "Low-quality product type with a small process-to-air temperature gap targets fail points that the current rule's RotSpeed condition does not capture.",
+     "outcome": "rejected: no validation gain (-0.019)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [
+    "IF RotSpeed is LOW AND ToolWear is HIGH THEN fail"
+   ],
+   "val_ba": 0.9967121901871523,
+   "n_rules": 1
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed is LOW AND Torque is HIGH THEN fail",
+     "why": "Low rotational speed with high torque should capture heat-dissipation failures that the current LOW-speed and temperature-difference rule misses.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Type is HIGH THEN ok",
+     "why": "The false-alarm examples include high-type products, and fail cases appear concentrated in low and medium types, so this should suppress some wrong fail predictions.",
+     "outcome": "rejected: no validation gain (-0.000)"
+    },
+    {
+     "rule": "IF RotSpeed is LOW AND ToolWear is MEDIUM THEN fail",
+     "why": "Mid-range tool wear combined with low rotational speed may separate true fails from the high-speed false alarms in the LOW-speed region.",
+     "outcome": "rejected: no validation gain (-0.012)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9967121901871523,
+   "n_rules": 1
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed*Torque is LOW THEN fail",
+     "why": "Heat failures in this kind of machine tend to occur when the mechanical power (speed times torque) is low, which can separate the R1 false alarms from true failures.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF RotSpeed is MEDIUM AND Torque is HIGH THEN ok",
+     "why": "The false alarms have higher rotational speed and lower torque than true failures, so high torque at medium speed points away from failure.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF RotSpeed is MEDIUM AND ToolWear is LOW THEN ok",
+     "why": "Medium-speed cycles with a newly installed tool are unlikely to be failures and are where R1 makes most of its wrong fail predictions.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9967121901871523,
+   "n_rules": 1
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed is LOW AND Torque is LOW THEN ok",
+     "why": "No fail points have LOW torque, so this excludes some of the R1 false alarms.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF RotSpeed is MEDIUM AND Type is HIGH THEN ok",
+     "why": "Fail points with MEDIUM rotational speed are rare, and high-type products among the false alarms can be excluded this way.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF RotSpeed is MEDIUM AND ToolWear is HIGH THEN ok",
+     "why": "Medium rotational speed combined with long tool wear is a region where the false alarms cluster rather than true failures.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9967121901871523,
+   "n_rules": 1
+  },
+  {
+   "round": 8,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed is MEDIUM AND Torque is MEDIUM THEN ok",
+     "why": "The false alarms have higher RotSpeed and mid-range torque, so this combination should be pushed toward ok rather than fail.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF ProcessTemp-AirTemp is HIGH THEN ok",
+     "why": "R1 relies on a small process-air temperature gap, so a large gap should not support a fail prediction.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF Torque is HIGH AND ToolWear is LOW THEN ok",
+     "why": "High torque on a fresh tool is unlikely to indicate heat dissipation failure, and it should separate the missed ok points from true fails.",
+     "outcome": "rejected: no validation gain (-0.001)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9967121901871523,
+   "n_rules": 1
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 67,
+ "runtime_s": 53.66941595077515,
+ "data_notes": [
+  "generated stratified 5-fold CV (seed 0)"
+ ],
+ "variant": "sensef_llm",
+ "llm_usage": {
+  "calls": 8,
+  "cached": 0,
+  "prompt_tokens": 21194,
+  "completion_tokens": 9621,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

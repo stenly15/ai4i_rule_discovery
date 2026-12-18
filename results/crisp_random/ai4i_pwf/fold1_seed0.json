@@ -1,0 +1,444 @@
+{
+ "dataset": "ai4i_pwf",
+ "fold": 1,
+ "seed": 0,
+ "config": {
+  "mode": "crisp",
+  "proposer": "random",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "cf_rest": "mean",
+  "products": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10,
+  "fit_else": false
+ },
+ "proposer": "random",
+ "classes": [
+  "fail",
+  "ok"
+ ],
+ "default_class": "ok",
+ "n_train": 8000,
+ "n_test": 2000,
+ "test": {
+  "accuracy": 0.977,
+  "balanced_accuracy": 0.9883897021706209,
+  "macro_f1": 0.7203171360474732
+ },
+ "train": {
+  "accuracy": 0.978375,
+  "balanced_accuracy": 0.9890837960625947,
+  "macro_f1": 0.7283278125383389
+ },
+ "val_ba_final_loop": 0.98889449772842,
+ "else_rate_test": 0.9675,
+ "n_rules": 2,
+ "n_conditions": 2,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 2,
+  "conditions": [
+   {
+    "feature": "RotSpeed",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.242,
+    "membership_others": 0.003
+   },
+   {
+    "feature": "Torque*RotSpeed",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.658,
+    "membership_others": 0.159
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "RotSpeed",
+     "op": ">",
+     "thr_scaled": 0.5517746229747647,
+     "thr_original": 2115.9488022706455
+    }
+   ],
+   "class": "fail",
+   "cf": 0.9350427350427352,
+   "meta": {
+    "proposer": "random",
+    "pruned_from": "IF RotSpeed > 1524 AND AirTemp > 299.5 THEN fail"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Torque*RotSpeed",
+     "op": ">",
+     "thr_scaled": 0.9572946698520345,
+     "thr_original": 81838.12190955786
+    }
+   ],
+   "class": "fail",
+   "cf": 0.9690283078880406,
+   "meta": {
+    "proposer": "random"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF RotSpeed > 2116 THEN fail (CF 0.94)",
+  "IF Torque*RotSpeed > 81838 THEN fail (CF 0.97)",
+  "ELSE ok"
+ ],
+ "partitions": {},
+ "else_weight": 1.0,
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.5,
+   "fit_ba": 0.5,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.7419697654029065,
+   "fit_ba": 0.6469087914131619,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.90287999149818,
+   "fit_ba": 0.783101747301115,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.9871277132761231,
+   "fit_ba": 0.9897358236580851,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9871277132761231,
+   "fit_ba": 0.9897358236580851,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.98889449772842,
+   "fit_ba": 0.9904088844018173,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "val_ba": 0.98889449772842,
+   "fit_ba": 0.9904088844018173,
+   "n_rules": 2
+  },
+  {
+   "round": 7,
+   "val_ba": 0.98889449772842,
+   "fit_ba": 0.9904088844018173,
+   "n_rules": 2
+  },
+  {
+   "round": 8,
+   "val_ba": 0.98889449772842,
+   "fit_ba": 0.9904088844018173,
+   "n_rules": 2
+  },
+  {
+   "round": 9,
+   "val_ba": 0.98889449772842,
+   "fit_ba": 0.9904088844018173,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed < 1412 THEN fail",
+     "why": "",
+     "outcome": "accepted (+0.242 val BA)",
+     "accepted_rule": "IF RotSpeed < 1412 THEN fail"
+    },
+    {
+     "rule": "IF ProcessTemp < 307.7 THEN fail",
+     "why": "",
+     "outcome": "rejected: covers almost no points after fitting (once this round's accepted rule was added)"
+    },
+    {
+     "rule": "IF AirTemp < 300.7 THEN fail",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.017)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.7419697654029065,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque > 39.7 THEN ok",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque > 36.2 THEN fail",
+     "why": "",
+     "outcome": "accepted (+0.161 val BA)",
+     "accepted_rule": "IF Torque > 36.2 THEN fail"
+    },
+    {
+     "rule": "IF Type < 0 AND ToolWear < 9 THEN fail",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.005)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [
+    "IF RotSpeed < 1168 THEN fail"
+   ],
+   "val_ba": 0.90287999149818,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Type < 0 THEN ok",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF RotSpeed > 1524 AND AirTemp > 299.5 THEN fail",
+     "why": "",
+     "outcome": "accepted (+0.072 val BA) [pruned]",
+     "accepted_rule": "IF RotSpeed > 1524 THEN fail"
+    },
+    {
+     "rule": "IF Torque*RotSpeed > 83854 THEN fail",
+     "why": "",
+     "outcome": "accepted (+0.012 val BA)",
+     "accepted_rule": "IF Torque*RotSpeed > 83854 THEN fail"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [
+    "IF Torque > 68.1 THEN fail"
+   ],
+   "val_ba": 0.9871277132761231,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF ToolWear > 18 THEN ok",
+     "why": "",
+     "outcome": "rejected: covers almost no points after fitting"
+    },
+    {
+     "rule": "IF ToolWear > 22 AND AirTemp > 297.2 THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF Type > 0 THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9871277132761231,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Type > 0 THEN ok",
+     "why": "",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Torque-ProcessTemp > -276.4 THEN ok",
+     "why": "",
+     "outcome": "accepted (+0.002 val BA)",
+     "accepted_rule": "IF Torque-ProcessTemp > -276.4 THEN ok"
+    },
+    {
+     "rule": "IF RotSpeed < 1465 AND Torque-ProcessTemp < -264.6 THEN ok",
+     "why": "",
+     "outcome": "accepted (+0.000 val BA) [pruned]",
+     "accepted_rule": "IF Torque-ProcessTemp < -264.6 THEN ok"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [
+    "IF Torque-ProcessTemp < -252.7 THEN ok",
+    "IF Torque-ProcessTemp > -287.9 THEN ok"
+   ],
+   "val_ba": 0.98889449772842,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed < 1460 AND ToolWear > 19 THEN ok",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF ToolWear < 166 AND Type < 2 THEN ok",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF ToolWear < 110 AND AirTemp > 297.4 THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.002)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.98889449772842,
+   "n_rules": 2
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Type > 0 AND Torque-ProcessTemp > -274.4 THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.000)"
+    },
+    {
+     "rule": "IF Torque-ProcessTemp > -269.9 AND Torque-AirTemp < -257.2 THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.001)"
+    },
+    {
+     "rule": "IF ProcessTemp > 309.6 AND ToolWear > 127 THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.002)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.98889449772842,
+   "n_rules": 2
+  },
+  {
+   "round": 8,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque-AirTemp > -268.8 AND Torque-ProcessTemp > -284.5 THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.000)"
+    },
+    {
+     "rule": "IF RotSpeed < 1617 AND AirTemp < 301.3 THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.002)"
+    },
+    {
+     "rule": "IF ProcessTemp < 310.8 AND Torque > 47.6 THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.002)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.98889449772842,
+   "n_rules": 2
+  },
+  {
+   "round": 9,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque-AirTemp < -269.5 THEN ok",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque-AirTemp > -262.5 THEN ok",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF AirTemp < 297.7 THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.002)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.98889449772842,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 58,
+ "runtime_s": 6.599319219589233,
+ "data_notes": [
+  "generated stratified 5-fold CV (seed 0)"
+ ],
+ "variant": "crisp_random",
+ "llm_usage": null,
+ "llm_model": null,
+ "llm_settings": null,
+ "brief_unmatched": []
+}

@@ -1,0 +1,546 @@
+{
+ "dataset": "ai4i_pwf",
+ "fold": 4,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "cf_rest": "mean",
+  "products": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10,
+  "fit_else": false
+ },
+ "proposer": "llm",
+ "classes": [
+  "fail",
+  "ok"
+ ],
+ "default_class": "ok",
+ "n_train": 8000,
+ "n_test": 2000,
+ "test": {
+  "accuracy": 0.9875,
+  "balanced_accuracy": 0.9936900555275114,
+  "macro_f1": 0.7984122952372888
+ },
+ "train": {
+  "accuracy": 0.985125,
+  "balanced_accuracy": 0.9924911660777385,
+  "macro_f1": 0.7766599828882134
+ },
+ "val_ba_final_loop": 0.9954568399798082,
+ "else_rate_test": 0.4765,
+ "n_rules": 3,
+ "n_conditions": 3,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 3,
+  "conditions": [
+   {
+    "feature": "Torque",
+    "word": "LOW",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.236,
+    "membership_others": 0.11
+   },
+   {
+    "feature": "Torque*RotSpeed",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.711,
+    "membership_others": 0.152
+   },
+   {
+    "feature": "Torque*RotSpeed",
+    "word": "MEDIUM",
+    "class": 1,
+    "agrees": true,
+    "membership_class": 0.669,
+    "membership_others": 0.0
+   }
+  ],
+  "partition_shift_mean": 0.12918441924854016,
+  "partition_shift_max": 0.14507794872233318,
+  "squeezed_terms": 1
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Torque",
+     "term": "LOW"
+    }
+   ],
+   "class": "fail",
+   "cf": 0.9127155713214168,
+   "meta": {
+    "why": "Missed fail points are mostly LOW torque with HIGH rotational speed, a combination that ok points rarely show.",
+    "proposer": "llm",
+    "pruned_from": "IF Torque is LOW AND RotSpeed is HIGH THEN fail"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Torque*RotSpeed",
+     "term": "HIGH"
+    }
+   ],
+   "class": "fail",
+   "cf": 0.975827796303634,
+   "meta": {
+    "why": "Very high torque-speed product (mechanical power) is a plausible overload signature for power failures and separates fail from the missed ok points.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Torque*RotSpeed",
+     "term": "MEDIUM"
+    }
+   ],
+   "class": "ok",
+   "cf": 1.0,
+   "meta": {
+    "why": "Mid-range torque-speed product covers most ok cycles, including the missed points whose product sits between the failure regions.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Torque is LOW THEN fail (CF 0.91)   [Torque LOW = fully up to 11.2, gone by 22.9]",
+  "IF Torque*RotSpeed is HIGH THEN fail (CF 0.98)   [Torque*RotSpeed HIGH = starts at 80575, fully from 84333]",
+  "IF Torque*RotSpeed is MEDIUM THEN ok (CF 1.00)   [Torque*RotSpeed MEDIUM = from 37415 to 84333, peak at 80575]",
+  "ELSE ok"
+ ],
+ "partitions": {
+  "Torque": {
+   "scaled": [
+    0.1016,
+    0.2618,
+    1.0
+   ],
+   "original": [
+    11.199025157224488,
+    22.856821376215073,
+    76.59947345420464
+   ],
+   "terms": {
+    "LOW": "fully up to 11.2, gone by 22.9",
+    "MEDIUM": "from 11.2 to 76.6, peak at 22.9",
+    "HIGH": "starts at 22.9, fully from 76.6"
+   }
+  },
+  "Torque*RotSpeed": {
+   "scaled": [
+    0.0142,
+    0.921,
+    1.0
+   ],
+   "original": [
+    37414.698359605725,
+    80575.42691103119,
+    84332.57507081397
+   ],
+   "terms": {
+    "LOW": "fully up to 37415, gone by 80575",
+    "MEDIUM": "from 37415 to 84333, peak at 80575",
+    "HIGH": "starts at 80575, fully from 84333"
+   }
+  }
+ },
+ "else_weight": 1.0,
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.5,
+   "fit_ba": 0.5,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.776853795265549,
+   "fit_ba": 0.8646572261041297,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.9732458354366482,
+   "fit_ba": 0.972067979135117,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "val_ba": 0.9732458354366482,
+   "fit_ba": 0.972067979135117,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9732458354366482,
+   "fit_ba": 0.972067979135117,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.9732458354366482,
+   "fit_ba": 0.972067979135117,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "val_ba": 0.9954568399798082,
+   "fit_ba": 0.9952044422009086,
+   "n_rules": 3
+  },
+  {
+   "round": 7,
+   "val_ba": 0.9954568399798082,
+   "fit_ba": 0.9952044422009086,
+   "n_rules": 3
+  },
+  {
+   "round": 8,
+   "val_ba": 0.9954568399798082,
+   "fit_ba": 0.9952044422009086,
+   "n_rules": 3
+  },
+  {
+   "round": 9,
+   "val_ba": 0.9954568399798082,
+   "fit_ba": 0.9952044422009086,
+   "n_rules": 3
+  },
+  {
+   "round": 10,
+   "val_ba": 0.9954568399798082,
+   "fit_ba": 0.9952044422009086,
+   "n_rules": 3
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed is HIGH THEN ok",
+     "why": "No missed fail falls in HIGH rotational speed, while ok cycles do, so high speed indicates normal operation.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque is HIGH AND RotSpeed is LOW THEN fail",
+     "why": "High torque combined with low rotational speed signals a power-demand strain consistent with failures, and LOW speed is common among missed fails.",
+     "outcome": "accepted (+0.277 val BA)",
+     "accepted_rule": "IF Torque is HIGH AND RotSpeed is LOW THEN fail"
+    },
+    {
+     "rule": "IF Torque is HIGH THEN fail",
+     "why": "Missed fail cases have much higher torque (54% HIGH vs 10% in ok), suggesting overload-related power failures.",
+     "outcome": "rejected: no validation gain (-0.001)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.776853795265549,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*RotSpeed is HIGH THEN ok",
+     "why": "The torque-speed product separates the false alarms from true fails better than either part, so a high product should suppress fail predictions.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque is LOW AND RotSpeed is HIGH THEN fail",
+     "why": "Missed fail points are mostly LOW torque with HIGH rotational speed, a combination that ok points rarely show.",
+     "outcome": "accepted (+0.196 val BA) [pruned]",
+     "accepted_rule": "IF Torque is LOW THEN fail"
+    },
+    {
+     "rule": "IF Torque is HIGH AND ToolWear is MEDIUM THEN fail",
+     "why": "Fails with HIGH torque cluster at mid tool wear, which may help separate them from the high-torque ok false alarms.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.9732458354366482,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque is LOW AND ToolWear is LOW THEN ok",
+     "why": "R2's false alarms have higher tool wear than its correct fail hits, so low-wear low-torque cycles are likely ok.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque is HIGH AND RotSpeed is MEDIUM THEN ok",
+     "why": "Within high torque, the false alarms sit at low rotational speed, so a medium speed should separate ok cycles from fail cycles.",
+     "outcome": "rejected: no validation gain (-0.000)"
+    },
+    {
+     "rule": "IF Torque is MEDIUM THEN ok",
+     "why": "Fail cases concentrate at the extreme torque levels, so mid-range torque points are mostly ok and are not being caught by either fail rule.",
+     "outcome": "rejected: no validation gain (-0.002)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9732458354366482,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque is HIGH AND ToolWear is LOW THEN ok",
+     "why": "Fresh tools with high torque are the R1 false-alarm region, since the missed ok points have lower wear-driven load than true fails.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque is LOW AND RotSpeed is LOW THEN ok",
+     "why": "R2 false alarms have lower rotational speed and higher torque than correct fail points, so low torque with low speed should be ok.",
+     "outcome": "rejected: no validation gain (-0.001)"
+    },
+    {
+     "rule": "IF Torque is MEDIUM AND RotSpeed is HIGH THEN ok",
+     "why": "Mid torque with high rotational speed is not a power-failure signature and is not what R2 targets, so it should clear the false alarms from R2.",
+     "outcome": "rejected: no validation gain (-0.002)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9732458354366482,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque is HIGH AND Type is LOW THEN ok",
+     "why": "Type LOW is over-represented among the R1 false alarms, so high torque on the lowest quality variant is more often an ok cycle than a failure.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque is HIGH AND RotSpeed is HIGH THEN fail",
+     "why": "Fail cycles have more high-RotSpeed points than the missed ok points do, so high torque combined with high speed should separate them better than high torque alone.",
+     "outcome": "rejected: no validation gain (-0.000)"
+    },
+    {
+     "rule": "IF RotSpeed is HIGH THEN fail",
+     "why": "Fail points sit at higher rotational speed (median 2648 vs 2224 in the wrong R2 points), so high speed is a fail indicator that R2's low-torque condition does not capture.",
+     "outcome": "rejected: no validation gain (-0.017)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9732458354366482,
+   "n_rules": 2
+  },
+  {
+   "round": 6,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*RotSpeed is HIGH THEN fail",
+     "why": "Very high torque-speed product (mechanical power) is a plausible overload signature for power failures and separates fail from the missed ok points.",
+     "outcome": "accepted (+0.022 val BA)",
+     "accepted_rule": "IF Torque*RotSpeed is HIGH THEN fail"
+    },
+    {
+     "rule": "IF Torque*RotSpeed is MEDIUM THEN ok",
+     "why": "Mid-range torque-speed product covers most ok cycles, including the missed points whose product sits between the failure regions.",
+     "outcome": "accepted (+0.001 val BA)",
+     "accepted_rule": "IF Torque*RotSpeed is MEDIUM THEN ok"
+    },
+    {
+     "rule": "IF Torque*RotSpeed is LOW THEN fail",
+     "why": "Low torque-speed product (power) marks the low-power side of the failure region and may be a cleaner single condition than Torque LOW alone.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0) (once this round's accepted rule was added)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [
+    "IF Torque is HIGH AND RotSpeed is LOW THEN fail"
+   ],
+   "val_ba": 0.9954568399798082,
+   "n_rules": 3
+  },
+  {
+   "round": 7,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque is LOW AND RotSpeed is HIGH THEN ok",
+     "why": "R1's false alarms have lower RotSpeed than its correct fails, so low torque at high speed should be excluded from fail.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque is LOW AND ToolWear is LOW THEN ok",
+     "why": "R1's wrong firings have higher tool wear than its correct ones, so low torque with low wear should point to ok.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Torque*RotSpeed is HIGH AND Torque is HIGH THEN fail",
+     "why": "R2's false alarms have lower torque than its correct fails, so requiring high torque should keep the true fails and drop the wrong ones.",
+     "outcome": "rejected: no validation gain (-0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9954568399798082,
+   "n_rules": 3
+  },
+  {
+   "round": 8,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque is LOW AND Type is MEDIUM THEN ok",
+     "why": "Low-torque false alarms of R1 are mostly Type 0 or 1 cycles, and the medium-type subset may separate them from true failures.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF RotSpeed is HIGH AND ToolWear is LOW THEN ok",
+     "why": "The missed ok points have high rpm and early tool wear, which separates them from the fail cases that R1 and R2 wrongly capture.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque is MEDIUM AND RotSpeed is LOW THEN fail",
+     "why": "Correct fail cases lean toward LOW rotational speed, and medium torque at low speed is not covered by the current fail rules.",
+     "outcome": "rejected: no validation gain (-0.026)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9954568399798082,
+   "n_rules": 3
+  },
+  {
+   "round": 9,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque is LOW AND RotSpeed is HIGH THEN fail",
+     "why": "Refines R1 by requiring high rotational speed, since true fails sit at higher RotSpeed than the false alarms.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF RotSpeed is HIGH AND Torque is MEDIUM THEN ok",
+     "why": "Missed ok points have higher RotSpeed and mid-range torque, so this should suppress those false fail predictions.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Torque*RotSpeed is LOW THEN ok",
+     "why": "Low torque-speed product should mark normal cycles and is not yet covered by any rule.",
+     "outcome": "rejected: no validation gain (-0.001)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9954568399798082,
+   "n_rules": 3
+  },
+  {
+   "round": 10,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*RotSpeed is HIGH AND Type is LOW THEN ok",
+     "why": "R2's false alarms have lower Type than its correct fail hits, so this excludes them while keeping most true fails.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque*RotSpeed is HIGH AND ProcessTemp is HIGH THEN ok",
+     "why": "R2's false alarms have higher ProcessTemp than its correct fires, so this combination should be pulled back to ok.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque is LOW AND ToolWear is HIGH THEN ok",
+     "why": "R1's false alarms have higher ToolWear than its correct fires, so low torque with high tool wear is more likely ok.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9954568399798082,
+   "n_rules": 3
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 67,
+ "runtime_s": 64.18544936180115,
+ "data_notes": [
+  "generated stratified 5-fold CV (seed 0)"
+ ],
+ "variant": "sensef_llm",
+ "llm_usage": {
+  "calls": 10,
+  "cached": 0,
+  "prompt_tokens": 27823,
+  "completion_tokens": 11636,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

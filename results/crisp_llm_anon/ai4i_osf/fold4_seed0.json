@@ -1,0 +1,293 @@
+{
+ "dataset": "ai4i_osf",
+ "fold": 4,
+ "seed": 0,
+ "config": {
+  "mode": "crisp",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "cf_rest": "mean",
+  "products": true,
+  "max_evals": 1500,
+  "anonymize": true,
+  "final_refit": true,
+  "history_len": 10,
+  "fit_else": false
+ },
+ "proposer": "llm",
+ "classes": [
+  "fail",
+  "ok"
+ ],
+ "default_class": "ok",
+ "n_train": 8000,
+ "n_test": 2000,
+ "test": {
+  "accuracy": 0.9935,
+  "balanced_accuracy": 0.9967171717171717,
+  "macro_f1": 0.8757116701961365
+ },
+ "train": {
+  "accuracy": 0.991375,
+  "balanced_accuracy": 0.9956450391315325,
+  "macro_f1": 0.8444796619123085
+ },
+ "val_ba_final_loop": 0.9957070707070708,
+ "else_rate_test": 0.9835,
+ "n_rules": 1,
+ "n_conditions": 1,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 1,
+  "conditions": [
+   {
+    "feature": "Torque*ToolWear",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.998,
+    "membership_others": 0.111
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Torque*ToolWear",
+     "op": ">",
+     "thr_scaled": 0.9550000000000001,
+     "thr_original": 10642.947840000003
+    }
+   ],
+   "class": "fail",
+   "cf": 0.98273057189338,
+   "meta": {
+    "why": "Missed class_1 points have high x5 and x6 together, and their product separates the classes well.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Torque*ToolWear > 10643 THEN fail (CF 0.98)",
+  "ELSE ok"
+ ],
+ "partitions": {},
+ "else_weight": 1.0,
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.5,
+   "fit_ba": 0.5,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.9957070707070708,
+   "fit_ba": 0.9956243688993605,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.9957070707070708,
+   "fit_ba": 0.9956243688993605,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.9957070707070708,
+   "fit_ba": 0.9956243688993605,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9957070707070708,
+   "fit_ba": 0.9956243688993605,
+   "n_rules": 1
+  },
+  {
+   "round": 5,
+   "val_ba": 0.9957070707070708,
+   "fit_ba": 0.9956243688993605,
+   "n_rules": 1
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*ToolWear > 8000 THEN fail",
+     "why": "Missed class_1 points have high x5 and x6 together, and their product separates the classes well.",
+     "outcome": "accepted (+0.496 val BA)",
+     "accepted_rule": "IF Torque*ToolWear > 8000 THEN fail"
+    },
+    {
+     "rule": "IF ToolWear/RotSpeed > 0.12 THEN fail",
+     "why": "Class_1 points have a high ratio of x6 to x4, which separates them from the majority class.",
+     "outcome": "rejected: no validation gain (-0.001)"
+    },
+    {
+     "rule": "IF Torque > 52 AND RotSpeed < 1420 THEN fail",
+     "why": "Class_1 points tend to combine high x5 with low x4, a pattern common among the missed examples.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0) (once this round's accepted rule was added)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 1,
+   "removed": [],
+   "val_ba": 0.9957070707070708,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*ToolWear > 11144 THEN fail",
+     "why": "A stricter product threshold keeps the high-product class_1 points while cutting the mid-product class_2 false alarms.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Type < 1 THEN fail",
+     "why": "Class_1 points are mostly x1 LOW (93%) while missed class_2 points are often x1 MED or HIGH, so x1 at zero helps separate them.",
+     "outcome": "rejected: no validation gain (-0.443)"
+    },
+    {
+     "rule": "IF Torque/Type > 100 THEN fail",
+     "why": "The x5/x1 composite separates classes better than its parts, and high values flag class_1 with fewer class_2 false alarms.",
+     "outcome": "rejected: no validation gain (-0.490)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9957070707070708,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*ToolWear > 11144 THEN fail",
+     "why": "Raising the product threshold trims the false alarms, since missed class_2 points have a lower median product than true class_1 points.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Type < 0.5 AND Torque*ToolWear > 10000 THEN fail",
+     "why": "Most correct class_1 points have x1 at 0, while the false alarms tend to have x1 at 1 or 2, so requiring low x1 excludes them.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF ToolWear > 215 AND Torque > 50 THEN fail",
+     "why": "Correct class_1 points are concentrated at high x6 and mid-to-high x5, and this pairing avoids the lower-x6 class_2 errors.",
+     "outcome": "rejected: no validation gain (-0.001)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9957070707070708,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*ToolWear > 9500 AND Type < 1.5 THEN fail",
+     "why": "Lowering the product threshold and requiring low x1 captures class_1 points whose x5*x6 falls just under the current cutoff.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF ToolWear > 240 THEN fail",
+     "why": "Class_1 is concentrated at high x6 (66% HIGH), so very large x6 values should flag class_1 on their own.",
+     "outcome": "rejected: covers almost no points after fitting"
+    },
+    {
+     "rule": "IF Type > 1.5 THEN ok",
+     "why": "Class_1 almost never has high x1 (2% HIGH vs 12% of missed class_2 points), so high x1 should suppress false alarms.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9957070707070708,
+   "n_rules": 1
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*ToolWear > 11144 THEN fail",
+     "why": "A higher x5*x6 cutoff keeps the strongest class_1 points and drops the borderline class_2 false alarms.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Type < 0.5 AND Torque > 55 THEN fail",
+     "why": "Correct class_1 points are almost all low on x1, while missed class_2 points are mostly medium or high on x1.",
+     "outcome": "rejected: no validation gain (-0.296)"
+    },
+    {
+     "rule": "IF Type < 0.5 AND ToolWear > 200 THEN fail",
+     "why": "Low x1 combined with high x6 separates correct class_1 points from the misses, which have more medium x1 values.",
+     "outcome": "rejected: no validation gain (-0.296)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9957070707070708,
+   "n_rules": 1
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 23,
+ "runtime_s": 20.04228448867798,
+ "data_notes": [
+  "generated stratified 5-fold CV (seed 0)"
+ ],
+ "variant": "crisp_llm_anon",
+ "llm_usage": {
+  "calls": 5,
+  "cached": 0,
+  "prompt_tokens": 8992,
+  "completion_tokens": 3666,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

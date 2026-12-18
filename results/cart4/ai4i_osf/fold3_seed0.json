@@ -1,0 +1,14 @@
+{
+ "dataset": "ai4i_osf",
+ "fold": 3,
+ "seed": 0,
+ "method": "cart4",
+ "test": {
+  "accuracy": 0.9965,
+  "balanced_accuracy": 0.8744949494949494,
+  "macro_f1": 0.9045222360892309
+ },
+ "n_rules": 15,
+ "n_conditions": 59,
+ "avg_conditions": 3.933333333333333
+}

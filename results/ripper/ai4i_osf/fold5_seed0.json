@@ -1,0 +1,14 @@
+{
+ "dataset": "ai4i_osf",
+ "fold": 5,
+ "seed": 0,
+ "method": "ripper",
+ "test": {
+  "accuracy": 0.9945,
+  "balanced_accuracy": 0.8734848484848485,
+  "macro_f1": 0.8644644188295887
+ },
+ "n_rules": 15,
+ "n_conditions": 55,
+ "avg_conditions": 3.6666666666666665
+}

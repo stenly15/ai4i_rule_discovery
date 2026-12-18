@@ -1,0 +1,14 @@
+{
+ "dataset": "ai4i_pwf",
+ "fold": 5,
+ "seed": 0,
+ "method": "cart4",
+ "test": {
+  "accuracy": 0.996,
+  "balanced_accuracy": 0.8155370759053109,
+  "macro_f1": 0.873991935483871
+ },
+ "n_rules": 11,
+ "n_conditions": 40,
+ "avg_conditions": 3.6363636363636362
+}

@@ -1,0 +1,14 @@
+{
+ "dataset": "ai4i_hdf",
+ "fold": 1,
+ "seed": 0,
+ "method": "rf_bal_phys",
+ "test": {
+  "accuracy": 0.9985,
+  "balanced_accuracy": 0.9562688306832926,
+  "macro_f1": 0.9662873999157184
+ },
+ "n_rules": null,
+ "n_conditions": null,
+ "avg_conditions": null
+}

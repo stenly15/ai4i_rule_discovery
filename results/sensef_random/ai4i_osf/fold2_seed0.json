@@ -1,0 +1,298 @@
+{
+ "dataset": "ai4i_osf",
+ "fold": 2,
+ "seed": 0,
+ "config": {
+  "mode": "fuzzy",
+  "proposer": "random",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "cf_rest": "mean",
+  "products": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10,
+  "fit_else": false
+ },
+ "proposer": "random",
+ "classes": [
+  "fail",
+  "ok"
+ ],
+ "default_class": "ok",
+ "n_train": 8000,
+ "n_test": 2000,
+ "test": {
+  "accuracy": 0.931,
+  "balanced_accuracy": 0.939105714817078,
+  "macro_f1": 0.5854137750779602
+ },
+ "train": {
+  "accuracy": 0.937,
+  "balanced_accuracy": 0.9556538539597512,
+  "macro_f1": 0.6005957779645362
+ },
+ "val_ba_final_loop": 0.9633838383838385,
+ "else_rate_test": 0.9225,
+ "n_rules": 1,
+ "n_conditions": 1,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 1,
+  "conditions": [
+   {
+    "feature": "ToolWear/RotSpeed",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.938,
+    "membership_others": 0.186
+   }
+  ],
+  "partition_shift_mean": 0.10149930965885275,
+  "partition_shift_max": 0.10149930965885275,
+  "squeezed_terms": 0
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "ToolWear/RotSpeed",
+     "term": "HIGH"
+    }
+   ],
+   "class": "fail",
+   "cf": 0.8506503492321907,
+   "meta": {
+    "proposer": "random",
+    "pruned_from": "IF ToolWear is LOW AND ToolWear/RotSpeed is HIGH THEN fail"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF ToolWear/RotSpeed is HIGH THEN fail (CF 0.85)   [ToolWear/RotSpeed HIGH = starts at 0.118, fully from 0.148]",
+  "ELSE ok"
+ ],
+ "partitions": {
+  "ToolWear/RotSpeed": {
+   "scaled": [
+    0.0001,
+    0.7614,
+    0.957
+   ],
+   "original": [
+    1.534714168995109e-05,
+    0.11813656871468485,
+    0.1484863193745006
+   ],
+   "terms": {
+    "LOW": "fully up to 1.53e-05, gone by 0.118",
+    "MEDIUM": "from 1.53e-05 to 0.148, peak at 0.118",
+    "HIGH": "starts at 0.118, fully from 0.148"
+   }
+  }
+ },
+ "else_weight": 1.0,
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.5,
+   "fit_ba": 0.5,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.9633838383838385,
+   "fit_ba": 0.9542678142982264,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "val_ba": 0.9633838383838385,
+   "fit_ba": 0.9542678142982264,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "val_ba": 0.9633838383838385,
+   "fit_ba": 0.9542678142982264,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9633838383838385,
+   "fit_ba": 0.9542678142982264,
+   "n_rules": 1
+  },
+  {
+   "round": 5,
+   "val_ba": 0.9633838383838385,
+   "fit_ba": 0.9542678142982264,
+   "n_rules": 1
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Type is MEDIUM THEN fail",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF ToolWear is LOW AND ToolWear/RotSpeed is HIGH THEN fail",
+     "why": "",
+     "outcome": "accepted (+0.454 val BA) [pruned]",
+     "accepted_rule": "IF ToolWear/RotSpeed is HIGH THEN fail"
+    },
+    {
+     "rule": "IF Type is MEDIUM AND AirTemp is HIGH THEN fail",
+     "why": "",
+     "outcome": "accepted (+0.009 val BA) [pruned]",
+     "accepted_rule": "IF AirTemp is HIGH THEN fail"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 2,
+   "removed": [
+    "IF AirTemp is HIGH THEN fail"
+   ],
+   "val_ba": 0.9633838383838385,
+   "n_rules": 1
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF RotSpeed is LOW THEN fail",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.000)"
+    },
+    {
+     "rule": "IF RotSpeed is LOW AND AirTemp is HIGH THEN fail",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.000)"
+    },
+    {
+     "rule": "IF RotSpeed-ToolWear is LOW AND Torque is MEDIUM THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.008)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9633838383838385,
+   "n_rules": 1
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF ToolWear is HIGH AND RotSpeed-ToolWear is LOW THEN ok",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque is MEDIUM AND ToolWear is LOW THEN fail",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.005)"
+    },
+    {
+     "rule": "IF ProcessTemp is MEDIUM THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.005)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9633838383838385,
+   "n_rules": 1
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Type is HIGH THEN fail",
+     "why": "",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF RotSpeed-ToolWear is MEDIUM THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF AirTemp is HIGH AND RotSpeed is HIGH THEN fail",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.002)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9633838383838385,
+   "n_rules": 1
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF ProcessTemp is MEDIUM THEN ok",
+     "why": "",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF ToolWear is MEDIUM THEN ok",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.000)"
+    },
+    {
+     "rule": "IF RotSpeed is LOW AND RotSpeed-ToolWear is MEDIUM THEN fail",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.003)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9633838383838385,
+   "n_rules": 1
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 32,
+ "runtime_s": 4.301515817642212,
+ "data_notes": [
+  "generated stratified 5-fold CV (seed 0)"
+ ],
+ "variant": "sensef_random",
+ "llm_usage": null,
+ "llm_model": null,
+ "llm_settings": null,
+ "brief_unmatched": []
+}

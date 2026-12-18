@@ -1,0 +1,14 @@
+{
+ "dataset": "ai4i_pwf",
+ "fold": 1,
+ "seed": 0,
+ "method": "chi",
+ "test": {
+  "accuracy": 0.949,
+  "balanced_accuracy": 0.9742554265522463,
+  "macro_f1": 0.622501850481125
+ },
+ "n_rules": 218,
+ "n_conditions": 1308,
+ "avg_conditions": 6.0
+}

@@ -1,0 +1,14 @@
+{
+ "dataset": "ai4i_hdf",
+ "fold": 2,
+ "seed": 0,
+ "method": "cart4_bal",
+ "test": {
+  "accuracy": 0.9865,
+  "balanced_accuracy": 0.9716852499395219,
+  "macro_f1": 0.8064231661283557
+ },
+ "n_rules": 8,
+ "n_conditions": 26,
+ "avg_conditions": 3.25
+}

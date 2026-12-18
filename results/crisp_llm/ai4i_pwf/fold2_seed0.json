@@ -1,0 +1,322 @@
+{
+ "dataset": "ai4i_pwf",
+ "fold": 2,
+ "seed": 0,
+ "config": {
+  "mode": "crisp",
+  "proposer": "llm",
+  "rounds": 15,
+  "k": 3,
+  "max_rules": 15,
+  "max_conds": 2,
+  "patience": 4,
+  "val_frac": 0.25,
+  "min_gain": 1e-09,
+  "min_support": 2.0,
+  "tune": true,
+  "lam": 0.1,
+  "tau": 0.1,
+  "balanced_cf": true,
+  "cf_rest": "mean",
+  "products": true,
+  "max_evals": 1500,
+  "anonymize": false,
+  "final_refit": true,
+  "history_len": 10,
+  "fit_else": false
+ },
+ "proposer": "llm",
+ "classes": [
+  "fail",
+  "ok"
+ ],
+ "default_class": "ok",
+ "n_train": 8000,
+ "n_test": 2000,
+ "test": {
+  "accuracy": 0.974,
+  "balanced_accuracy": 0.9868753154972236,
+  "macro_f1": 0.7044614947428247
+ },
+ "train": {
+  "accuracy": 0.977875,
+  "balanced_accuracy": 0.9888313982836952,
+  "macro_f1": 0.7253556653831181
+ },
+ "val_ba_final_loop": 0.9863705199394246,
+ "else_rate_test": 0.9645,
+ "n_rules": 2,
+ "n_conditions": 2,
+ "avg_conditions": 1.0,
+ "semantic": {
+  "direction_agreement": 1.0,
+  "n_conditions_checked": 2,
+  "conditions": [
+   {
+    "feature": "Torque*RotSpeed",
+    "word": "HIGH",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.671,
+    "membership_others": 0.154
+   },
+   {
+    "feature": "Torque*RotSpeed",
+    "word": "LOW",
+    "class": 0,
+    "agrees": true,
+    "membership_class": 0.329,
+    "membership_others": 0.178
+   }
+  ]
+ },
+ "rules": [
+  {
+   "conds": [
+    {
+     "feature": "Torque*RotSpeed",
+     "op": ">",
+     "thr_scaled": 0.9570547440160517,
+     "thr_original": 82213.82113658148
+    }
+   ],
+   "class": "fail",
+   "cf": 0.973280989072159,
+   "meta": {
+    "why": "Very high mechanical power (torque times speed) is linked to power failures in the failed cycles, e.g. 65.8 Nm at 1309 rpm.",
+    "proposer": "llm"
+   }
+  },
+  {
+   "conds": [
+    {
+     "feature": "Torque*RotSpeed",
+     "op": "<",
+     "thr_scaled": 0.04031080591821869,
+     "thr_original": 38736.81083612869
+    }
+   ],
+   "class": "fail",
+   "cf": 0.9225543478260868,
+   "meta": {
+    "why": "Very low mechanical power (torque times speed) is linked to power failures, e.g. 5.8 Nm at 2825 rpm.",
+    "proposer": "llm"
+   }
+  }
+ ],
+ "rules_text": [
+  "IF Torque*RotSpeed > 82214 THEN fail (CF 0.97)",
+  "IF Torque*RotSpeed < 38737 THEN fail (CF 0.92)",
+  "ELSE ok"
+ ],
+ "partitions": {},
+ "else_weight": 1.0,
+ "trajectory": [
+  {
+   "round": 0,
+   "val_ba": 0.5,
+   "fit_ba": 0.5,
+   "n_rules": 0
+  },
+  {
+   "round": 1,
+   "val_ba": 0.9863705199394246,
+   "fit_ba": 0.9896516910651186,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "val_ba": 0.9863705199394246,
+   "fit_ba": 0.9896516910651186,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "val_ba": 0.9863705199394246,
+   "fit_ba": 0.9896516910651186,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "val_ba": 0.9863705199394246,
+   "fit_ba": 0.9896516910651186,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "val_ba": 0.9863705199394246,
+   "fit_ba": 0.9896516910651186,
+   "n_rules": 2
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*RotSpeed > 84251 THEN fail",
+     "why": "Very high mechanical power (torque times speed) is linked to power failures in the failed cycles, e.g. 65.8 Nm at 1309 rpm.",
+     "outcome": "accepted (+0.284 val BA)",
+     "accepted_rule": "IF Torque*RotSpeed > 84251 THEN fail"
+    },
+    {
+     "rule": "IF Torque > 60 AND RotSpeed < 1450 THEN fail",
+     "why": "Failed cycles show high torque with low rotational speed, which the missed points concentrate in.",
+     "outcome": "accepted (+0.000 val BA) [pruned]",
+     "accepted_rule": "IF Torque > 60 THEN fail"
+    },
+    {
+     "rule": "IF Torque*RotSpeed < 36825 THEN fail",
+     "why": "Very low mechanical power (torque times speed) is linked to power failures, e.g. 5.8 Nm at 2825 rpm.",
+     "outcome": "accepted (+0.202 val BA)",
+     "accepted_rule": "IF Torque*RotSpeed < 36825 THEN fail"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 3,
+   "removed": [
+    "IF Torque > 68 THEN fail"
+   ],
+   "val_ba": 0.9863705199394246,
+   "n_rules": 2
+  },
+  {
+   "round": 2,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*RotSpeed < 36825 THEN fail",
+     "why": "Pushes the low-product fail boundary below the ok points that R2 currently catches around 38k.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Torque < 22 AND RotSpeed > 1900 THEN ok",
+     "why": "Low torque with high rotation describes the missed ok cycles, which R2 wrongly flags as fail.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque*RotSpeed > 84251 THEN fail",
+     "why": "A stricter high-product threshold than R1 should keep the high-torque fail cases while dropping the borderline false alarms near 82k.",
+     "outcome": "duplicate"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9863705199394246,
+   "n_rules": 2
+  },
+  {
+   "round": 3,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*RotSpeed < 38760 AND RotSpeed*ProcessTemp > 550000 THEN ok",
+     "why": "Low-power cycles with high speed-temperature product are mostly ok, which is where R2 raises false alarms.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque > 60 AND RotSpeed*ProcessTemp < 400000 THEN fail",
+     "why": "High-torque cycles with a low speed-temperature product are more often real failures than the wrong R1 hits.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF Torque*RotSpeed > 82235 AND Torque > 65 THEN fail",
+     "why": "Restricting R1 to the highest-torque cycles should cut its false alarms, since those wrong hits have lower torque.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9863705199394246,
+   "n_rules": 2
+  },
+  {
+   "round": 4,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*RotSpeed > 84251 THEN fail",
+     "why": "Raising the R1 product threshold should remove the R1 false alarms, which have lower torque and product values than the correct fails.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF Torque*RotSpeed < 38760 AND ToolWear < 180 THEN fail",
+     "why": "Low torque-speed product flags fail, but the missed ok points cluster at high tool wear, so the wear limit filters them out.",
+     "outcome": "rejected: no validation gain (+0.000)"
+    },
+    {
+     "rule": "IF ToolWear > 190 THEN ok",
+     "why": "The missed ok points have very high tool wear (about 190 to 210 minutes), which is rare among the fail cases shown.",
+     "outcome": "rejected: no validation gain (-0.000)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9863705199394246,
+   "n_rules": 2
+  },
+  {
+   "round": 5,
+   "n_proposed": 3,
+   "invalid": [],
+   "candidates": [
+    {
+     "rule": "IF Torque*RotSpeed < 36825 THEN fail",
+     "why": "A tighter low-product band should keep the high-confidence R2 failures and drop some of the ok false alarms near the 38760 boundary.",
+     "outcome": "duplicate"
+    },
+    {
+     "rule": "IF AirTemp > 302 THEN fail",
+     "why": "The correctly predicted fail example sits at higher air temperature, while the missed ok points cluster around 297 to 300.5 K.",
+     "outcome": "rejected: fires at least as much on other classes (certainty <= 0)"
+    },
+    {
+     "rule": "IF Torque*RotSpeed < 38760 AND RotSpeed*ProcessTemp < 450000 THEN fail",
+     "why": "",
+     "outcome": "rejected: no validation gain (-0.004)"
+    }
+   ],
+   "repairs": 0,
+   "accepted": 0,
+   "removed": [],
+   "val_ba": 0.9863705199394246,
+   "n_rules": 2
+  }
+ ],
+ "stop_reason": "no accepted rule in 4 rounds",
+ "fits": 25,
+ "runtime_s": 30.8685564994812,
+ "data_notes": [
+  "generated stratified 5-fold CV (seed 0)"
+ ],
+ "variant": "crisp_llm",
+ "llm_usage": {
+  "calls": 5,
+  "cached": 0,
+  "prompt_tokens": 10853,
+  "completion_tokens": 6048,
+  "errors": 1,
+  "truncated": 0,
+  "error_messages": [
+   "TypeError: Messages.create() got an unexpected keyword argument 'temperature'"
+  ]
+ },
+ "llm_model": "claude-haiku-5-5",
+ "llm_settings": {
+  "backend": "anthropic",
+  "model": "claude-haiku-5-5",
+  "base_url": null,
+  "temperature_requested": 0.7,
+  "temperature_used": "provider default (parameter rejected)",
+  "max_tokens": 4000
+ },
+ "brief_unmatched": []
+}

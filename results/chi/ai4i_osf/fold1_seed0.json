@@ -1,0 +1,14 @@
+{
+ "dataset": "ai4i_osf",
+ "fold": 1,
+ "seed": 0,
+ "method": "chi",
+ "test": {
+  "accuracy": 0.853,
+  "balanced_accuracy": 0.8997316613087489,
+  "macro_f1": 0.514490958632648
+ },
+ "n_rules": 223,
+ "n_conditions": 1338,
+ "avg_conditions": 6.0
+}

@@ -1,0 +1,14 @@
+{
+ "dataset": "ai4i_osf",
+ "fold": 3,
+ "seed": 0,
+ "method": "rf_bal_phys",
+ "test": {
+  "accuracy": 1.0,
+  "balanced_accuracy": 1.0,
+  "macro_f1": 1.0
+ },
+ "n_rules": null,
+ "n_conditions": null,
+ "avg_conditions": null
+}

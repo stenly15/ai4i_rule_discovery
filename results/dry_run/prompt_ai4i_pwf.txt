@@ -1,0 +1,61 @@
+=== SYSTEM ===
+You help build an interpretable fuzzy rule-based classifier.
+You propose rules in words. Code then fits what the words mean on the data and keeps a rule only if it improves balanced accuracy on held-out data.
+
+Rule language:
+  IF <feature> is <TERM> [AND <feature> is <TERM>] THEN <class>
+- TERM is one of LOW, MEDIUM, HIGH. The data decides exactly where LOW, MEDIUM and HIGH lie for each feature; their current meanings are listed with the features.
+- At most 2 conditions per rule, each on a different feature.
+- <feature> is a listed feature, or a composite of two listed features written A-B, A/B or A*B (a product).
+- <class> is one of the listed classes.
+
+Answer with JSON only, no other text:
+{"rules": [{"if": [{"feature": "<feature>", "term": "<TERM>"}], "then": "<class>", "why": "<one short sentence>"}]}
+
+=== USER ===
+## Task
+Records of a milling machine (10,000 production cycles). Predict whether the machine had a power failure in this cycle.
+
+## Classes
+- fail: a power failure occurred (n=57)
+- ok: no power failure (n=5943)
+
+## Features
+- Type: product quality variant: 0 = low (L), 1 = medium (M), 2 = high (H) (range 0 to 2, median 0; LOW fully up to 0, gone by 1; MEDIUM from 0 to 2, peak at 1; HIGH starts at 1, fully from 2)
+- AirTemp: air temperature (K) (range 295.3 to 304.4, median 300; LOW fully up to 295.3, gone by 299.9; MEDIUM from 295.3 to 304.4, peak at 299.9; HIGH starts at 299.9, fully from 304.4)
+- ProcessTemp: process temperature (K) (range 305.7 to 313.8, median 310.1; LOW fully up to 305.7, gone by 309.8; MEDIUM from 305.7 to 313.8, peak at 309.8; HIGH starts at 309.8, fully from 313.8)
+- RotSpeed: rotational speed of the tool (rpm) (range 1168 to 2886, median 1505; LOW fully up to 1168, gone by 2027; MEDIUM from 1168 to 2886, peak at 2027; HIGH starts at 2027, fully from 2886)
+- Torque: torque on the tool (Nm) (range 3.8 to 76.6, median 40; LOW fully up to 3.8, gone by 40.2; MEDIUM from 3.8 to 76.6, peak at 40.2; HIGH starts at 40.2, fully from 76.6)
+- ToolWear: tool wear: minutes the current tool has been used (range 0 to 251, median 108; LOW fully up to 0, gone by 125.5; MEDIUM from 0 to 251, peak at 125.5; HIGH starts at 125.5, fully from 251)
+
+Fit data: 6000 points. Balanced accuracy 0.500, accuracy 0.991.
+Recall per class: fail 0% (n=57), ok 100% (n=5943)
+
+## Current rule base
+(empty) Every point gets the default class ok.
+
+## Largest errors
+E1: 57 points of class fail are predicted as ok.
+  How these missed points differ from points correctly predicted as ok:
+  - Torque: higher in the missed points (median 63.7 vs 40; separation 0.19); missed: LOW 33% / MED 24% / HIGH 43%; correct ok: LOW 11% / MED 79% / HIGH 10%
+  - RotSpeed: lower in the missed points (median 1410 vs 1506; separation 0.08); missed: LOW 48% / MED 24% / HIGH 28%; correct ok: LOW 57% / MED 42% / HIGH 0%
+  - ToolWear: lower in the missed points (median 94 vs 108; separation 0.07); missed: LOW 34% / MED 53% / HIGH 13%; correct ok: LOW 30% / MED 55% / HIGH 16%
+  - Type: lower in the missed points (median 0 vs 0; separation 0.04); missed: LOW 61% / MED 35% / HIGH 4%; correct ok: LOW 60% / MED 30% / HIGH 10%
+  - composite ToolWear/RotSpeed separates better than its parts: lower in the missed points (median 0.0487 vs 0.0695; separation 0.16)
+  Examples (Torque, RotSpeed, ToolWear, Type, AirTemp, ProcessTemp):
+    missed fail: 61.8, 1416, 209, 0, 300.7, 310.4
+    missed fail: 11.4, 2663, 71, 1, 303.7, 312
+    missed fail: 10.7, 2678, 86, 1, 298.2, 308.5
+    missed fail: 71.8, 1255, 149, 0, 300.2, 311
+    correct ok: 17.8, 2102, 91, 2, 302.9, 311.2
+    correct ok: 50, 1432, 45, 2, 299, 310.1
+
+## Recent attempts (rule -> what happened)
+(none yet)
+
+## Your job
+Propose 3 new rules, written with words (LOW / MEDIUM / HIGH), that would fix the largest errors above.
+- Do not repeat a current rule or a recent attempt.
+- Prefer simple rules; use a second condition only when one condition is not enough.
+- Use your knowledge of what the features mean, and the evidence above.
+Answer with JSON only.

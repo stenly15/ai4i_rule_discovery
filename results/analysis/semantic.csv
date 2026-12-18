@@ -1,0 +1,6 @@
+,direction_agreement,partition_shift,squeezed_terms,avg_conditions,else_rate
+SENSE (crisp),0.983,,,1.278,0.774
+"SENSE crisp, names hidden",1.0,,,1.2,0.793
+"SENSE crisp, no LLM",0.911,,,1.156,0.398
+SENSE-F,0.956,0.123,0.4,1.356,0.865
+"SENSE-F, no LLM",0.929,0.138,0.267,1.089,0.485
